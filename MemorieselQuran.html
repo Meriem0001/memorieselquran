@@ -1,0 +1,209 @@
+<!Doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> سور القرآن الكريم</title>
+  <style>
+    :root{
+      --bg:#0b0b1a; --card:#12122a; --muted:#8083a0; --accent:#43ff85;
+      --radius:18px;
+      --c1:#ffd6e7; --c2:#ffe3c6; --c3:#fff6c7; --c4:#e7ffd6;
+      --c5:#d6fff7; --c6:#d6f0ff; --c7:#e3d6ff; --c8:#f8d6ff;
+      --c9:#ffe8d6; --c10:#e0ffd6; --c11:#d6ffec; --c12:#d6e9ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:"Tajawal","Noto Naskh Arabic",system-ui,Segoe UI,Arial;
+      background:linear-gradient(120deg,#0b0b1a,#13132e 40%,#0b0b1a);
+      color:#f6f7fb;
+      min-height:100vh; display:flex; flex-direction:column; gap:16px;
+    }
+    header{
+      padding:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      background:#0f0f24; border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .title{font-weight:800; letter-spacing:.3px; font-size:clamp(18px,2.5vw,24px)}
+    .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .search{
+      background:#0b0b1a; color:#fff; border:1px solid rgba(255,255,255,.08);
+      border-radius:999px; padding:10px 14px; min-width:240px; outline:none;
+    }
+    .wrap{
+      width:min(1200px,92vw); margin:0 auto; flex:1; display:flex; flex-direction:column; gap:14px; padding-bottom:12px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:10px;
+    }
+    .grid > button:nth-child(12n+1){ --tile:var(--c1) }
+    .grid > button:nth-child(12n+2){ --tile:var(--c2) }
+    .grid > button:nth-child(12n+3){ --tile:var(--c3) }
+    .grid > button:nth-child(12n+4){ --tile:var(--c4) }
+    .grid > button:nth-child(12n+5){ --tile:var(--c5) }
+    .grid > button:nth-child(12n+6){ --tile:var(--c6) }
+    .grid > button:nth-child(12n+7){ --tile:var(--c7) }
+    .grid > button:nth-child(12n+8){ --tile:var(--c8) }
+    .grid > button:nth-child(12n+9){ --tile:var(--c9) }
+    .grid > button:nth-child(12n+10){ --tile:var(--c10) }
+    .grid > button:nth-child(12n+11){ --tile:var(--c11) }
+    .grid > button:nth-child(12n+12){ --tile:var(--c12) }
+
+    .tile{
+      background: var(--tile, #2a2a4a);
+      color:#101020;
+      border:none;
+      border-radius:14px;
+      padding:12px 10px;
+      font-weight:700;
+      box-shadow:0 1px 0 rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.18);
+      cursor:pointer;
+      transition: all .25s ease;
+      text-align:center; line-height:1.35;
+      position:relative;
+    }
+    .tile small{ display:block; opacity:.8; font-weight:600 }
+    .tile:focus-visible{ outline:3px solid #fff; outline-offset:2px }
+    .tile:hover{ transform: translateY(-2px); filter:saturate(1.08) }
+
+    .tile.done{
+      background:#1e293b !important;
+      color:#a0ffc7 !important;
+      transform: scale(1.05);
+      box-shadow:0 0 15px rgba(67,255,133,.4);
+    }
+    .tile.done::after{
+      content:"✔";
+      position:absolute;
+      top:8px; left:8px;
+      font-size:18px;
+      color:#43ff85;
+      font-weight:900;
+    }
+
+    .progress-bar{
+      width:100%; height:12px;
+      background:#1f1f2f;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .progress{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#43ff85,#00ffaa);
+      transition:width .4s ease;
+    }
+
+    .badge{
+      background:#1b1b33; border:1px solid rgba(255,255,255,.08);
+      padding:8px 12px; border-radius:999px; color:#cbd0ff; font-weight:700;
+    }
+
+    .reset-btn{
+      background:#ff4d6d; border:none; color:#fff;
+      padding:8px 14px; border-radius:999px; font-weight:700;
+      cursor:pointer; transition:.3s;
+    }
+    .reset-btn:hover{ background:#ff1f48 }
+
+    @media (max-width:1200px){ .grid{ grid-template-columns: repeat(10,1fr) } }
+    @media (max-width:992px){  .grid{ grid-template-columns: repeat(8,1fr) } }
+    @media (max-width:768px){  .grid{ grid-template-columns: repeat(6,1fr) } }
+    @media (max-width:520px){  .grid{ grid-template-columns: repeat(3,1fr) } .search{ min-width:unset; flex:1 } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">سور القرآن الكريم    _    حدد السور التي حفظتها </div>
+    <div class="title">Meriem_Gs</div>
+    <div class="controls">
+      <input id="q" class="search" type="search" placeholder="ابحث باسم السورة…" />
+      <span class="badge" id="count">عدد السور: 114</span>
+      <span class="badge" id="doneCount">المحفوظ: 0</span>
+      <button class="reset-btn" id="reset">إعادة التعيين</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </main>
+
+<script>
+const surahs = [
+"الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+"هود","يوسف","الرعد","إبراهيم","الحِجر","النحل","الإسراء","الكهف","مريم","طه",
+"الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+"لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+"فصّلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+"الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+"الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+"نوح","الجن","المزّمّل","المُدّثّر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+"التكوير","الانفطار","المطفّفين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+"الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+"القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+"المسد","الإخلاص","الفلق","الناس"
+];
+
+const grid = document.getElementById("grid");
+const count= document.getElementById("count");
+const doneCount= document.getElementById("doneCount");
+const progress= document.getElementById("progress");
+const resetBtn = document.getElementById("reset");
+
+// 🟢 استرجاع التشطيب من التخزين المحلي
+let doneSet = new Set(JSON.parse(localStorage.getItem("doneSurahs")) || []);
+
+function render(list){
+  grid.innerHTML = "";
+  list.forEach((name, idx) => {
+    const n = idx + 1;
+    const btn = document.createElement("button");
+    btn.className = "tile";
+    btn.type = "button";
+    btn.dataset.index = n;
+    btn.innerHTML = `<strong>${name}</strong><small>سورة رقم ${n}</small>`;
+    if(doneSet.has(n)) btn.classList.add("done");
+    btn.addEventListener("click", () => toggleDone(btn,n));
+    grid.appendChild(btn);
+  });
+  count.textContent = `عدد السور: ${list.length}`;
+  updateStats();
+}
+render(surahs);
+
+function toggleDone(btn,n){
+  btn.classList.toggle("done");
+  if(btn.classList.contains("done")){ doneSet.add(n); }
+  else{ doneSet.delete(n); }
+  updateStats();
+  // 🟢 حفظ التشطيب بعد أي تغيير
+  localStorage.setItem("doneSurahs", JSON.stringify([...doneSet]));
+}
+
+function updateStats(){
+  const done = doneSet.size;
+  doneCount.textContent = `المحفوظ: ${done}`;
+  const percent = (done/114)*100;
+  progress.style.width = percent + "%";
+}
+
+// 🟢 إعادة تعيين التشطيب
+resetBtn.addEventListener("click", ()=>{
+  doneSet.clear();
+  localStorage.removeItem("doneSurahs");
+  render(surahs);
+});
+
+document.getElementById("q").addEventListener("input", (e)=>{
+  const q = e.target.value.trim();
+  if(!q){ render(surahs); return; }
+  const filtered = surahs.filter(s => s.includes(q));
+  render(filtered);
+});
+</script>
+</body>
+</html>
+   
